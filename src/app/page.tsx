@@ -11,42 +11,61 @@ const FEATURES = [
   { title: "Clarifications, Risks & Gaps", desc: "The questions and blind spots a good QA engineer would raise." },
 ];
 
+const AI_USE = [
+  { name: "Bug Report Helper", text: "No AI. It uses a form, fixed rules and templates." },
+  { name: "Test case generator, online demo", text: "No AI. It uses built-in templates and keywords." },
+  {
+    name: "Test case generator, on your computer",
+    text: "Uses OpenAI only if you add your own API key. The key stays on your server and is never sent to the browser.",
+  },
+];
+
 export default function HomePage() {
   return (
     <div>
-      <section className="mx-auto max-w-5xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24">
-        <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
-          Open source · Works without any API key
-        </span>
-        <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-          TestMind AI
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-300">
-          Turn requirements into practical test coverage. Paste a User Story, Acceptance Criteria, PRD, or
-          feature description &mdash; get scenarios, test cases, checklists, and risk analysis in seconds.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/generator"
-            className="inline-flex items-center justify-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-          >
-            Try the generator
-          </Link>
-          <Link
-            href="/about"
-            className="inline-flex items-center justify-center rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            Learn how it works
-          </Link>
+      <section className="aurora text-white">
+        <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-20">
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+            TestMind AI
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-200">
+            Two tools for testers: get draft test cases from a requirement, and write clear bug reports for Jira.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/generator"
+              className="inline-flex items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Generate test cases
+            </Link>
+            <Link
+              href="/bug-report"
+              className="inline-flex items-center justify-center rounded-md border border-white/50 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Write a bug report
+            </Link>
+          </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+        <h2 className="text-2xl font-bold">What uses AI, and what does not</h2>
+        <dl className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-3">
+          {AI_USE.map((item) => (
+            <div key={item.name}>
+              <dt className="font-semibold">{item.name}</dt>
+              <dd className="mt-1 text-sm text-slate-600 dark:text-slate-400">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
         <ol className="grid gap-4 sm:grid-cols-3">
           {[
             { step: "1", title: "Paste", desc: "Paste a requirement, story, or PRD excerpt." },
-            { step: "2", title: "Generate", desc: "Click Generate and let TestMind AI analyze it." },
-            { step: "3", title: "Export", desc: "Copy, edit, or download as Markdown / JSON." },
+            { step: "2", title: "Generate", desc: "Click Generate and review the draft." },
+            { step: "3", title: "Export", desc: "Copy, edit, or download as Markdown, JSON or CSV." },
           ].map((s) => (
             <li key={s.step} className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
@@ -61,7 +80,7 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
         <h2 className="text-center text-2xl font-bold text-slate-900 dark:text-white">
-          Everything a QA engineer would produce &mdash; instantly
+          What the test case generator drafts for you
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
