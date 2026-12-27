@@ -1,17 +1,60 @@
 # TestMind AI
 
-**Turn requirements into practical test coverage.**
+Two tools for testers: draft test cases from a requirement, and write clear bug reports for Jira.
 
 ### [▶ Try the live demo](https://aysuismayil.github.io/testmind-ai/)
 
-No sign-up and no API key. The demo uses built-in templates, not AI. For AI results, run the app with your own OpenAI API key.
+No sign-up and no API key.
 
-> **What this repo is:** a QA-process and QA-tooling portfolio piece. It demonstrates how I think about turning requirements into test coverage, and it happens to be packaged as a small working app I built myself (Next.js/TypeScript/Jest/CI) rather than a set of manual test documents. The "testing" it does for you is AI-generated QA documentation, not automated execution against a real product — see the Tech stack and Project structure sections below for what's actually implemented and covered by Jest.
+## What uses AI, and what does not
 
+| Part | Uses AI? | How it works |
+|---|---|---|
+| Bug Report Helper | No | A form, fixed quality rules and templates |
+| Test case generator, online demo | No | Built-in templates and keywords |
+| Test case generator, on your computer | Only with your own OpenAI API key | Without a key, it uses the same templates as the demo |
 
-TestMind AI is an open-source, AI-powered QA assistant. Paste a User Story,
-Acceptance Criteria, PRD excerpt, or feature description, click **Generate**,
-and get structured, practical QA documentation in seconds:
+The API key is read only on the server, from `.env.local`. It is never sent to the browser, and the online demo has no key.
+
+All results are drafts. A tester needs to review them.
+
+## Bug Report Helper
+
+[Open the Bug Report Helper](https://aysuismayil.github.io/testmind-ai/bug-report/)
+
+1. Fill in the form, or load one of three examples (web, mobile, API).
+2. Check the list of missing fields and tips.
+3. Copy the report for Jira, or download it as `.md`, `.csv` or `.json`.
+
+**Fields:** title, environment, preconditions, steps, expected result, actual result, severity, priority, reproducibility.
+
+**Quality rules:** missing required fields, vague or very long titles, a single step, the same expected and actual result, critical severity with low priority, and text that looks like an email address, password or token.
+
+**Two Jira formats:** Markdown for Jira Cloud, and wiki markup for Jira Data Center.
+
+Example (made-up app):
+
+```markdown
+### Steps to reproduce
+
+1. Create a POST request to /bookings
+2. Set startDate to 2027-03-10 and endDate to 2027-03-08
+3. Send the request
+
+### Expected result
+
+Status 400 with a clear message about the dates.
+
+### Actual result
+
+Status 500 with the text Internal Server Error.
+```
+
+The rules find common gaps. They cannot tell if a bug is real or if the severity is right.
+
+## Test case generator
+
+Paste a user story, acceptance criteria, PRD excerpt or feature description, and click **Generate**. You get drafts of:
 
 - Test Scenarios
 - Detailed Test Cases
@@ -29,21 +72,17 @@ and get structured, practical QA documentation in seconds:
 Results can be copied, edited in place, and exported as **Markdown**, **JSON**, or **CSV**.
 Every generation is saved to a local history so you can revisit it later.
 
-TestMind AI works **fully offline, with zero configuration**: if no OpenAI API
-key is configured, it automatically falls back to a local mock AI provider
-that produces realistic, deterministic QA documentation.
-
 ## Features
 
-- 🧠 AI-powered analysis via the OpenAI API, with a realistic local mock
-  provider fallback (no API key required to run the app).
+- 🐞 Bug Report Helper with quality rules, two Jira formats and three exports.
+- 🧠 Optional AI analysis via the OpenAI API, with template-based results when there is no key.
 - 📝 Structured output covering scenarios, test cases, checklists, API ideas,
   accessibility, clarifications, risks, and missing requirements.
 - ✏️ Copy, edit (as Markdown), and download results as `.md`, `.json`, or `.csv` (opens in Excel and Google Sheets).
 - 🕘 Local history of past generations, stored in your browser (`localStorage`).
 - 🌓 Light / dark mode with system preference detection.
 - ♿ Accessible, keyboard-friendly, responsive UI built with Tailwind CSS.
-- ✅ Type-safe (TypeScript), linted, and covered by Jest unit tests.
+- ✅ Type-safe (TypeScript), linted, and covered by Jest unit and page tests.
 
 ## Tech stack
 
