@@ -3,12 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/button";
+import { generateMockReport } from "@/lib/ai/mock-provider";
 import { SAMPLE_REQUIREMENT } from "@/lib/sample-requirement";
 import { saveToHistory } from "@/lib/storage/history";
 import { setCurrentReport } from "@/lib/storage/current";
 import type { GenerateResponseBody } from "@/lib/types";
 
 const MAX_LENGTH = 12000;
+const IS_DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
 
 export default function GeneratorPage() {
   const router = useRouter();
@@ -25,6 +27,14 @@ export default function GeneratorPage() {
     setError(null);
     setLoading(true);
     try {
+      if (IS_DEMO) {
+        const report = generateMockReport(trimmed);
+        report.summary = `Demo report for: "${report.title}". It was built from templates in your browser, without AI.`;
+        setCurrentReport(report);
+        saveToHistory(report);
+        router.push("/results");
+        return;
+      }
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -51,6 +61,12 @@ export default function GeneratorPage() {
         Paste a User Story, Acceptance Criteria, PRD excerpt, or feature description below, then click
         Generate to produce structured QA documentation.
       </p>
+      {IS_DEMO && (
+        <p className="mt-4 rounded-md bg-indigo-50 px-4 py-3 text-sm text-indigo-900 dark:bg-indigo-900/40 dark:text-indigo-100">
+          This is a demo. It uses built-in templates, not AI, and your text stays in your browser. To get
+          AI results, run the app on your computer with your own OpenAI API key.
+        </p>
+      )}
 
       <div className="mt-6">
         <div className="mb-2 flex items-center justify-between">
@@ -76,7 +92,11 @@ export default function GeneratorPage() {
           aria-describedby="requirement-help"
         />
         <div id="requirement-help" className="mt-1 flex justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span>Works fully offline with a local mock AI provider if no OpenAI API key is configured.</span>
+          <span>
+            {IS_DEMO
+              ? "Always review the results before you use them."
+              : "Works fully offline with a local mock AI provider if no OpenAI API key is configured."}
+          </span>
           <span>{input.length}/{MAX_LENGTH}</span>
         </div>
       </div>
