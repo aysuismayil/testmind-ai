@@ -2,6 +2,10 @@
 
 **Turn requirements into practical test coverage.**
 
+### [▶ Try the live demo](https://aysuismayil.github.io/testmind-ai/)
+
+No sign-up and no API key. The demo uses built-in templates, not AI. For AI results, run the app with your own OpenAI API key.
+
 > **What this repo is:** a QA-process and QA-tooling portfolio piece. It demonstrates how I think about turning requirements into test coverage, and it happens to be packaged as a small working app I built myself (Next.js/TypeScript/Jest/CI) rather than a set of manual test documents. The "testing" it does for you is AI-generated QA documentation, not automated execution against a real product — see the Tech stack and Project structure sections below for what's actually implemented and covered by Jest.
 
 
@@ -22,7 +26,7 @@ and get structured, practical QA documentation in seconds:
 - Risk Areas
 - Missing Requirements
 
-Results can be copied, edited in place, and exported as **Markdown** or **JSON**.
+Results can be copied, edited in place, and exported as **Markdown**, **JSON**, or **CSV**.
 Every generation is saved to a local history so you can revisit it later.
 
 TestMind AI works **fully offline, with zero configuration**: if no OpenAI API
@@ -35,7 +39,7 @@ that produces realistic, deterministic QA documentation.
   provider fallback (no API key required to run the app).
 - 📝 Structured output covering scenarios, test cases, checklists, API ideas,
   accessibility, clarifications, risks, and missing requirements.
-- ✏️ Copy, edit (as Markdown), and download results as `.md` or `.json`.
+- ✏️ Copy, edit (as Markdown), and download results as `.md`, `.json`, or `.csv` (opens in Excel and Google Sheets).
 - 🕘 Local history of past generations, stored in your browser (`localStorage`).
 - 🌓 Light / dark mode with system preference detection.
 - ♿ Accessible, keyboard-friendly, responsive UI built with Tailwind CSS.
