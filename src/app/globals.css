@@ -12,15 +12,34 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Same palette as aysuismayil.github.io */
+  --color-indigo-50: #f1efff;
+  --color-indigo-300: #bea6ff;
+  --color-indigo-400: #9f8bff;
+  --color-indigo-500: #6d5eff;
+  --color-indigo-600: #5b4bff;
+  --color-indigo-700: #4637d6;
+  --color-indigo-900: #2a1480;
+  --color-slate-800: #252c55;
+  --color-slate-900: #121836;
+  --color-slate-950: #0a0e24;
 }
 
 .dark {
-  --background: #0a0a0a;
+  --background: #0a0e24;
   --foreground: #ededed;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.aurora {
+  background:
+    radial-gradient(ellipse at 85% 20%, #5b4bff80, transparent 55%),
+    radial-gradient(ellipse at 10% 110%, #1b8fa866, transparent 50%),
+    linear-gradient(110deg, #0b1030, #1c1650 60%, #37186b);
 }
