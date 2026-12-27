@@ -8,6 +8,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/generator", label: "Generator" },
+  { href: "/bug-report", label: "Bug report" },
   { href: "/history", label: "History" },
   { href: "/about", label: "About" },
 ];
@@ -28,7 +29,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => {
-            const active = pathname === link.href;
+            const active = pathname.replace(/(.)\/$/, "$1") === link.href;
             return (
               <Link
                 key={link.href}
