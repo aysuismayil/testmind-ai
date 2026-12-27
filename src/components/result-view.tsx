@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { QAReport } from "@/lib/types";
 import { reportToMarkdown } from "@/lib/export/markdown";
+import { reportToCsv } from "@/lib/export/csv";
 import { reportToJson } from "@/lib/export/json";
 import { downloadTextFile } from "@/lib/download";
 import { ReportSection } from "@/components/report-section";
@@ -73,6 +74,13 @@ export function ResultView({
               onClick={() => downloadTextFile(`${report.id}.json`, reportToJson(report), "application/json")}
             >
               Download .json
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => downloadTextFile(`${report.id}.csv`, reportToCsv(report), "text/csv")}
+            >
+              Download .csv
             </Button>
           </div>
         </div>
