@@ -3,7 +3,7 @@ import type { QAReport, TestCase } from "@/lib/types";
 const HEADERS = ["ID", "Title", "Type", "Priority", "Preconditions", "Steps", "Expected Result"];
 
 /** Quotes a cell, and stops spreadsheet apps from running text that looks like a formula. */
-function cell(value: string): string {
+export function csvCell(value: string): string {
   const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
   return `"${safe.replace(/"/g, '""')}"`;
 }
@@ -36,11 +36,11 @@ export function reportToCsv(report: QAReport): string {
           testCase.steps.map((step, i) => `${i + 1}. ${step}`).join("\n"),
           testCase.expectedResult,
         ]
-          .map(cell)
+          .map(csvCell)
           .join(",")
       );
     }
   }
 
-  return [HEADERS.map(cell).join(","), ...rows].join("\r\n") + "\r\n";
+  return [HEADERS.map(csvCell).join(","), ...rows].join("\r\n") + "\r\n";
 }
