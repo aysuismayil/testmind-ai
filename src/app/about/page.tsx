@@ -22,9 +22,20 @@ export default function AboutPage() {
         even fully offline.
       </p>
 
+      <h2 className="mt-8 text-xl font-semibold text-slate-900 dark:text-white">Bug Report Helper</h2>
+      <p className="mt-2 text-slate-600 dark:text-slate-400">
+        This tool does not use AI. It checks your text with fixed rules and puts it into a template. The rules find
+        common gaps, such as a missing expected result. They cannot tell if a bug is real.
+      </p>
+
+      <h2 className="mt-8 text-xl font-semibold text-slate-900 dark:text-white">Online demo</h2>
+      <p className="mt-2 text-slate-600 dark:text-slate-400">
+        The demo on GitHub Pages has no server and no API key. Everything there is made from templates in your browser.
+      </p>
+
       <h2 className="mt-8 text-xl font-semibold text-slate-900 dark:text-white">Privacy</h2>
       <p className="mt-2 text-slate-600 dark:text-slate-400">
-        Generation history is stored only in your browser&apos;s local storage. Nothing is persisted on a
+        Generation history and the bug report draft are stored only in your browser&apos;s local storage. Nothing is persisted on a
         server database by this application.
       </p>
 
